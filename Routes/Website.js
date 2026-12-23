@@ -38,4 +38,19 @@ Website.post('/save_product',async(req,res)=>{
     })
 })
 
+Website.get('/get_fruites',async(req,res)=>{
+    
+    let fruites_query = `select * from save_product`
+   let fruites =  await query(fruites_query)
+
+    res.status(200).json({
+        success:true,
+        message:'Request Accepted Sucessfully',
+        data:{
+            fruites
+        }
+    })
+})
+
+
 export default Website
