@@ -52,6 +52,17 @@ Website.get('/get_fruites',async(req,res)=>{
 })
 
 
+Website.delete('/delete_fruite/:id',async(req,res)=>{
+    let id = req.params.id
+    let fruite = `delete from save_product where pid=?` 
+    let [product] = await query(fruite,[id])
+    res.status(202).json({
+        success:true,
+        message:'Fruite Delete Sucessfully',
+    })
+})
+
+
 Website.post('/save_trees',(req,res)=>{
     var {Tree_name}=req.body
     console.log('Tree Name Recived',Tree_name)
@@ -61,4 +72,7 @@ Website.post('/save_trees',(req,res)=>{
         data:Tree_name
     })
 })
+
+
+
 export default Website
