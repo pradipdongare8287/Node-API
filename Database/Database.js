@@ -5,12 +5,13 @@ let database = mysql.createPool({
     host:'localhost',
     user:'root',
     password:'root',
-    database:'api'
+    database:'api',
+    allowPublicKeyRetrieval: true
 })
 
     database.getConnection((err,coon)=>{
         if(err){
-            console.log('Database Connection Declined')
+            console.log('Database Connection Declined',err)
             return
         }
         else{
